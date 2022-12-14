@@ -1,0 +1,38 @@
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    column-gap: 20px;
+    height: 7vh;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    background-color: white;
+    z-index: 9;
+}
+button{
+    height: 40px;
+    width: fit-content;
+    padding-left: 20px;
+    padding-right: 20px;
+    border:none;
+    color: white;
+    border-radius: 5px;
+    font-size: 11px;
+    cursor: pointer;
+}
+button:hover{
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.home{
+    background-color: #1266f1;
+}
+.addmodule{
+    background-color: #00b74a;
+}
+.users{
+    background-color: #262626;
+}
+.logout{
+    background-color: #f93154;
+}
