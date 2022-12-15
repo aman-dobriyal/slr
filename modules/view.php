@@ -39,12 +39,6 @@ if(isset($_GET["deleteid"]))
         border-top:1px solid grey;
     }
     table tr th{
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 250px;
-        height: 40px;
-        padding: 10px;
         border-right: 1px solid grey;
     }
     table tr td{

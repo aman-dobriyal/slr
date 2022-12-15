@@ -190,6 +190,7 @@ if(isset($_GET["id"]))
             <option value="Number of household members (excluding primary individual)" <?php if($output[22]=="Number of household members (excluding primary individual)") echo "selected";?>>Number of household members (excluding primary individual)</option>
             <option value="Other or multiple (please describe in next column)" <?php if($output[22]=="Other or multiple (please describe in next column)") echo "selected";?>>Other or multiple (please describe in next column)</option>
             <option value="Sexual orientation" <?php if($output[22]=="Sexual orientation") echo "selected";?>>Sexual orientation</option>
+            <option value="N/A" <?php if($output[22]=="N/A") echo "selected";?>>N/A</option>
         </select>
     </div>
     <div class="input-group">
