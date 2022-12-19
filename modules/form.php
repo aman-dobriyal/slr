@@ -92,6 +92,8 @@ if(isset($_GET["id"]))
     <div class="input-group">
         <label>Type of OOP Cost</label>
         <select name="Row 7" <?php  if($_SESSION["role"]=="user"){ if($output[28]==1) { echo 'style="pointer-events:none"'; }} ?>>
+            <option value="Dental care costs" <?php if($output[7]=="Dental care costs") echo "selected";?>>Dental care costs</option>
+            <option value="Household care and/or bills" <?php if($output[7]=="Household care and/or bills") echo "selected";?>>Household care and/or bills</option>
             <option value="Absenteeism/lost wages" <?php if($output[7]=="Absenteeism/lost wages") echo "selected";?>>Absenteeism/lost wages</option>
             <option value="Accommodations" <?php if($output[7]=="Accommodations") echo "selected";?>>Accommodations</option>
             <option value="Childcare" <?php if($output[7]=="Childcare") echo "selected";?>>Childcare</option>
@@ -153,7 +155,7 @@ if(isset($_GET["id"]))
         <input type="text" value='<?php echo $output[16]; ?>' name='Row 16' <?php  if($_SESSION["role"]=="user"){ if($output[28]==1) { echo 'style="pointer-events:none"'; }} ?>> 
     </div>
     <div class="input-group">
-        <label>Health Condition (please describe)</label>
+        <label>Health Condition</label>
         <input type="text" value='<?php echo $output[17]; ?>' name='Row 17' <?php  if($_SESSION["role"]=="user"){ if($output[28]==1) { echo 'style="pointer-events:none"'; }} ?>> 
     </div>
     <div class="input-group">
@@ -176,6 +178,7 @@ if(isset($_GET["id"]))
         <label>Other Patient Characteristic Stratification for OOP (specify)</label>
         <select name="Row 22" <?php  if($_SESSION["role"]=="user"){ if($output[28]==1) { echo 'style="pointer-events:none"'; }} ?>>
             <option value="Access to health IT" <?php if($output[22]=="Access to health IT") echo "selected";?>>Access to health IT</option>
+            <option value="Geographical location" <?php if($output[22]=="Geographical location") echo "selected";?>>Geographical location</option>
             <option value="Disability status" <?php if($output[22]=="Disability status") echo "selected";?>>Disability status</option>
             <option value="Food insecurity" <?php if($output[22]=="Food insecurity") echo "selected";?>>Food insecurity</option>
             <option value="Health literacy" <?php if($output[22]=="Health literacy") echo "selected";?>>Health literacy</option>

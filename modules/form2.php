@@ -81,12 +81,11 @@ if (isset($_POST["PMID"])) {
         border: none;
         border-bottom: 1px solid grey;
     }
-
     select:focus {
         outline: none;
     }
 </style>
-<title>Update OOP Data</title>
+<title>Update Study Characteristics</title>
 <div class="navbar">
     <button onclick="location.href='dashboard.php';" class='home'>HOME</button>
     <button onclick="location.href='logout.php';" class='logout'>LOGOUT</button>
@@ -138,6 +137,10 @@ if (isset($_POST["PMID"])) {
             <label>Article/Study Type</label>
             <select name="Row 12">
                 <option value='Case series' <?php if ($output[10] == 'Case series') echo 'selected'; ?>>Case series</option>
+                <option value='Mixed methods study' <?php if ($output[10] == 'Mixed methods study') echo 'selected'; ?>>Mixed methods study</option>
+                <option value='Qualitative research' <?php if ($output[10] == 'Qualitative research') echo 'selected'; ?>>Qualitative research</option>
+                <option value='Qualitative observational research' <?php if ($output[10] == 'Qualitative observational research') echo 'selected'; ?>>Qualitative observational research</option>
+                <option value='Descriptive research' <?php if ($output[10] == 'descriptive research') echo 'selected'; ?>>Descriptive research</option>
                 <option value='Case-control study' <?php if ($output[10] == 'Case-control study') echo 'selected'; ?>>Case-control study</option>
                 <option value='Cross-sectional study' <?php if ($output[10] == 'Cross-sectional study') echo 'selected'; ?>>Cross-sectional study</option>
                 <option value='Instrument validation studies' <?php if ($output[10] == 'Instrument validation studies') echo 'selected'; ?>>Instrument validation studies</option>
@@ -203,7 +206,7 @@ if (isset($_POST["PMID"])) {
                 <option value='Clinicians' <?php if ($output[19] == 'Clinicians') echo 'selected'; ?>>Clinicians</option>
                 <option value='Other' <?php if ($output[19] == 'Other') echo 'selected'; ?>>Other</option>
                 <option value='Multiple' <?php if ($output[19] == 'Multiple') echo 'selected'; ?>>Multiple</option>
-                <option value='nan' <?php if ($output[19] == 'nan') echo 'selected'; ?>>nan</option>
+                <option value='N/A' <?php if ($output[19] == 'N/A') echo 'selected'; ?>>N/A</option>
             </select>
         </div>
         <div class="input-group">

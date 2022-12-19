@@ -124,6 +124,8 @@ if(isset($_POST["PMID"]))
         <label>Type of OOP Cost</label>
         <select name="Row 7">
             <option value="Absenteeism/lost wages">Absenteeism/lost wages</option>
+            <option value="Dental care costs">Dental care costs</option>
+            <option value="Household care and/or bills">Household care and/or bills</option>
             <option value="Accommodations">Accommodations</option>
             <option value="Childcare">Childcare</option>
             <option value="Co-payments/co-insurance/deductible (medication)">Co-payments/co-insurance/deductible (medication)</option>
@@ -207,6 +209,7 @@ if(isset($_POST["PMID"]))
         <label>Other Patient Characteristic Stratification for OOP (specify)</label>
         <select name="Row 22">
             <option value="Access to health IT">Access to health IT</option>
+            <option value="Geographical location">Geographical location</option>
             <option value="Disability status">Disability status</option>
             <option value="Food insecurity">Food insecurity</option>
             <option value="Health literacy">Health literacy</option>

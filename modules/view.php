@@ -92,7 +92,7 @@ if(isset($_GET["deleteid"]))
         <th rowspan="2">Allocation</th>
         <th colspan='2'>Article Information</th>
         <th>Whose OOP is being measured?</th>
-        <th colspan='2'>OOP Costs</th>
+        <th colspan='3'>OOP Costs</th>
         <th>Patient Characteristics Straification</th>
         <th colspan='14'>Type "Yes" in the cell for any patient characteristics used to stratify OOP, include more details as requested</th>
         <th colspan='2'>Outcomes: Patient Decisions and Behaviors</th>
@@ -112,7 +112,7 @@ if(isset($_GET["deleteid"]))
             <th>Race</th>
             <th>Ethnicity</th>
             <th>Urban/Rural</th>
-            <th>Health Condition(please describe)</th>
+            <th>Health Condition</th>
             <th>Income</th>
             <th>Insurance Status (insured vs. uninsured/ underinsured)</th>
             <th>Insurance Type</th>
