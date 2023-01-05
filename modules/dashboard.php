@@ -61,6 +61,7 @@ if(!isset($_SESSION["email"]))
     <button onclick="location.href='updatepassword.php';" class='users'>UPDATE PASSWORD</button>
     <?php if($_SESSION["role"]=="admin") echo "<button onclick=\"location.href='users.php';\" class='users'>USER MANAGEMENT</button>";?>
     <?php if($_SESSION["role"]=="admin") echo "<button onclick=\"location.href='register.php';\" class='users'>ADD USER</button>";?>
+    <button onclick="location.href='guide.php';" class='users'>GUIDE</button>
     <button onclick="location.href='logout.php';" class='logout'>LOGOUT</button>
 </div>
 <div class="hero">
@@ -68,8 +69,8 @@ if(!isset($_SESSION["email"]))
         
     <h4>Welcome, <?php echo $_SESSION["name"]; ?></h4>
     <div class='line'></div>
-    <a href="view2.php">Study Characteristics</a>
-    <a href="view.php">OOP Data Extraction</a>
+    <a href="studymodule.php">Study Characteristics</a>
+    <a href="oopmodule.php">OOP Data Extraction</a>
     <div class='line'></div>
     </div>
 </div>

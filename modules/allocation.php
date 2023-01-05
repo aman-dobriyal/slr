@@ -14,7 +14,7 @@ if(isset($_POST["user"]))
     $starting = $_POST["starting"];
     $ending = $_POST["ending"];
     $user = $_POST["user"];
-    $sql = "UPDATE `modules`.`study` SET `Allocation` = '$user' where `Row Id` between $starting and $ending";
+    $sql = "UPDATE `modules`.`study_2` SET `Allocation` = '$user' where `Row Id` between $starting and $ending";
     $result = $conn->query($sql);
     if($result==1)
     {
@@ -30,7 +30,7 @@ if(isset($_POST["reviewer"]))
     $starting = $_POST["starting"];
     $ending = $_POST["ending"];
     $reviewer = $_POST["reviewer"];
-    $sql = "UPDATE `modules`.`study` SET `Reviewer` = '$reviewer' where `Row Id` between $starting and $ending";
+    $sql = "UPDATE `modules`.`study_2` SET `Reviewer` = '$reviewer' where `Row Id` between $starting and $ending";
     $result = $conn->query($sql);
     if($result==1)
     {

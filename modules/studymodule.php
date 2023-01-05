@@ -70,68 +70,55 @@ $name = $_SESSION["name"];
     <button onclick="location.href='logout.php';" class='logout'>LOGOUT</button>
 </div>
 <div class="hero">
-    <table>
-        <tr>
-        <th rowspan="2">Row Id</th>
-        <th rowspan="2">Reviewer</th>
-        <th rowspan="2">Allocation</th>
-        <th rowspan="2">Include/Exclude</th>
-        <th colspan='11'>Article Information</th>
-        <th rowspan="2">Data Collection Period - Start Year</th>
-        <th rowspan="2">Data Collection Period - End Year</th>
-        <th rowspan="2">Data Collection Method</th>
-        <th rowspan="2">If "Other" or "Multiple", please specify (Data Collection Method)</th>
-        <th rowspan="2">If the data collection method is focus groups/interviews, surveys, social media listening, or combinations including these, specify the research participants.</th>
-        <th rowspan="2">If "Other" or "Multiple" is selected in previous column, please specify here</th>
-        <th rowspan="2">If the study uses a secondary database, please specify (e.g., MEPS, IBM Marketscan)</th>
-        <th colspan="2">Demographic Characteristics</th>
-        <th colspan="8">Patients/Unpaid Caregiver Characteristics - any characteristics that the patient/unpaid caregiver population is limited to</th>
-        <th colspan="5">Clinical Characteristics</th>
-        <th rowspan="2">Notes</th>
-        <th rowspan="2">Reviewed</th>
-        <th rowspan="2">Completed</th>
-        <th rowspan="2">Edit</th>
-    </tr>
-        <tr>
-            <th>PMID</th>
-            <th>Article Title</th>
-            <th>Authors</th>
-            <th>Year Published</th>
-            <th>Journal Title</th>
-            <th>DOI</th>
-            <th>Article/Study Type</th>
-            <th>If "Other", please specify (Article/Study Type)</th>
-            <th>Is it part of author's objective to study OOP?</th>
-            <th>Author's Article/Study Objective (paste from abstract)</th>
-            <th>Author's Conclusion Related to OOP Costs (paste from article)</th>
-            <th>Geographic location: U.S. state(s)</th>
-            <th>U.S. region</th>
-            <th>Age</th>
-            <th>Race</th>
-            <th>If "Other" or "Multiple but not all races", please specify (Race)</th>
-            <th>Gender</th>
-            <th>If "Multiple but not all genders", please specify (Gender)</th>
-            <th>Insurance Status/Type</th>
-            <th>If "Multiple but not all insurance types", please specify (Insurance Status/Type)</th>
-            <th>Other characteristics, please specify</th>
-            <th>Primary Therapeutic Area</th>
-            <th>Does the patient population fall within one of these therapeutic areas?</th>
-            <th>Treatment</th>
-            <th>Care/Treatment (Encounter) Setting </th>
-            <th>If "Other" or "Multiple", please specify (Care/Treatment (Encounter) Setting)</th>
-        </tr>
+<?php 
+        $getable = "Select `column name`,`category` from `slr`.`study`";
+        $getable = $conn->query($getable);
+        echo "<table>";
+        echo "<tr>";
+        $checkarray = [];
+        while($row = $getable->fetch_assoc())
+        {
+            if($row["category"]=='No category')
+            {
+                echo "<th rowspan='2'>".$row["column name"]."</th>";
+            }
+            else
+            {
+                if(!in_array($row["category"],$checkarray))
+                {
+                    $getcount = "SELECT * FROM `slr`.`study` WHERE `Category` = '".$row["category"]."';";
+                    $result = $conn->query($getcount);
+                    $count = mysqli_num_rows($result);
+                    echo "<th colspan='$count'>".$row["category"]."</th>";
+                    array_push($checkarray,$row["category"]);
+                }
+            }
+        }
+        echo "<th rowspan='2'>Edit</th>";
+        echo "<tr>";
+        $getable = "Select `column name`,`category` from `slr`.`study`";
+        $getable = $conn->query($getable);
+        while($row = $getable->fetch_assoc())
+        {
+            if($row["category"]!='No category')
+            {
+                echo "<th>".$row["column name"]."</th>";
+            }
+        }
+        echo "</tr>";
+    ?>
         <?php
         if($_SESSION["role"]=="user")
         {
-            $sql = "select * from `modules`.`study` where `Allocation` = '$name'";
+            $sql = "select * from `modules`.`study_2` where `Allocation` = '$name' Order By `Authors`";
         }
         else if($_SESSION["role"]=="reviewer")
         {
-            $sql = "select * from `modules`.`study` where `Reviewer` = '$name'";
+            $sql = "select * from `modules`.`study_2` where `Reviewer` = '$name' Order By `Authors`";
         }
         else
         {
-            $sql = "select * from `modules`.`study`";
+            $sql = "select * from `modules`.`study_2` Order By `Authors`";
         }
         $result = $conn->query($sql);
             $result = mysqli_fetch_all($result);
@@ -167,7 +154,7 @@ $name = $_SESSION["name"];
                         echo "<td>".$result[$i][$j]."</td>";
                     }
                 }
-                echo "<td class='buttons'><a target = '_blank' href='form2.php?id=".$result[$i][0]."'>Edit</a><a target = '_blank' href='addoop.php?uid=".$result[$i][0]."'>Create OOP</a></td>";
+                echo "<td class='buttons'><a target = '_blank' href='updatestudy.php?id=".$result[$i][0]."'>Edit</a><a target = '_blank' href='addoop.php?uid=".$result[$i][0]."'>Create OOP</a></td>";
                 echo "</tr>";
             }
         ?>

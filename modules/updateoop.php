@@ -1,6 +1,6 @@
 <?php
 include "config.php";
-$sql = "UPDATE `modules`.`oop_data_extraction` SET ";
+$sql = "UPDATE `modules`.`oop_2` SET ";
 foreach($_POST as $name=>$value)
 {
     $name = str_replace("_"," ",$name);
@@ -19,10 +19,9 @@ foreach($_POST as $name=>$value)
         $sql = $sql . "`$name` = " . "'$value',";
     }
 }
-
 $result = $conn->query($sql);
 if($result == 1)
 {
-    echo "<script>alert('Data Updated'); location.href = 'form.php?id=$id';</script>";
+    echo "<script>alert('Data Updated'); location.href = 'oopupdate.php?id=$id';</script>";
 }
 ?>
