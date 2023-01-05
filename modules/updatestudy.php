@@ -196,12 +196,12 @@ if (isset($_POST["PMID"])) {
                     echo "</div>";
                     echo "<div class='input-group'>";
                     echo "<label>" . $row["Column Name"] . "</label>";
-                    echo "<textarea name='" . $row["name"] . "' >".$output[$row["name"]]."</textarea>";
+                    echo "<textarea name=\"" . $row["name"] . "\" >".$output[$row["name"]]."</textarea>";
                     echo "</div>";
                 } else {
                     echo "<div class='input-group'>";
                     echo "<label>" . $row["Column Name"] . "</label>";
-                    echo "<textarea name='" . $row["name"] . "' >".$output[$row["name"]]."</textarea>";
+                    echo "<textarea name=\"" . $row["name"] . "\" >".$output[$row["name"]]."</textarea>";
                     echo "</div>";
                 }
             }
