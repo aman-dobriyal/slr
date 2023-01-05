@@ -17,7 +17,7 @@ if(isset($_GET["deleteid"]))
     }
 }
 ?>
-<title>Module Viewer</title>
+<title>Oop Extraction</title>
 <style>
     .hero{
         overflow-y: scroll;

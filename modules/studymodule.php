@@ -4,7 +4,7 @@ include "header.php";
 $email = $_SESSION["email"];
 $name = $_SESSION["name"];
 ?>
-<title>Module Viewer</title>
+<title>Study Characteristics</title>
 <style>
     .hero{
         overflow-y: scroll;
