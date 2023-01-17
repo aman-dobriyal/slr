@@ -16,6 +16,8 @@ if(isset($_POST["user"]))
     $user = $_POST["user"];
     $sql = "UPDATE `modules`.`study_2` SET `Allocation` = '$user' where `Row Id` between $starting and $ending";
     $result = $conn->query($sql);
+    $sql = "UPDATE `modules`.`oop_2` SET `Allocation` = '$user' where `Unique Id` between $starting and $ending";
+    $result = $conn->query($sql);
     if($result==1)
     {
         echo "<script>alert('Successfully updated allocations');</script>";
@@ -31,6 +33,8 @@ if(isset($_POST["reviewer"]))
     $ending = $_POST["ending"];
     $reviewer = $_POST["reviewer"];
     $sql = "UPDATE `modules`.`study_2` SET `Reviewer` = '$reviewer' where `Row Id` between $starting and $ending";
+    $result = $conn->query($sql);
+    $sql = "UPDATE `modules`.`oop_2` SET `Reviewer` = '$reviewer' where `Unique Id` between $starting and $ending";
     $result = $conn->query($sql);
     if($result==1)
     {

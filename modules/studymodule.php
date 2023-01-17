@@ -65,6 +65,7 @@ $name = $_SESSION["name"];
 <div class="navbar">
     <button onclick="location.href='dashboard.php';" class='home'>HOME</button>
     <?php if($_SESSION["role"]=="admin") echo "<button onclick=\"location.href='users.php';\" class='users'>USER MANAGEMENT</button>";?>
+    <?php if($_SESSION["role"]=="admin") echo "<button onclick=\"location.href='export.php?name=study';\" class='addmodule'>EXPORT</button>";?>
     <?php if($_SESSION["role"]=="admin") echo "<button onclick=\"location.href='register.php';\" class='users'>ADD USER</button>";?>
     <?php if($_SESSION["role"]=="admin") echo "<button onclick=\"location.href='allocation.php';\" class='users'>UPDATE ALLOCATION</button>";?>
     <button onclick="location.href='logout.php';" class='logout'>LOGOUT</button>
