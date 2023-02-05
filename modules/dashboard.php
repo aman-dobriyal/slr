@@ -61,6 +61,7 @@ if(!isset($_SESSION["email"]))
     <button onclick="location.href='updatepassword.php';" class='users'>UPDATE PASSWORD</button>
     <?php if($_SESSION["role"]=="admin") echo "<button onclick=\"location.href='users.php';\" class='users'>USER MANAGEMENT</button>";?>
     <?php if($_SESSION["role"]=="admin") echo "<button onclick=\"location.href='register.php';\" class='users'>ADD USER</button>";?>
+    <button onclick="location.href='logs.php';" class='addmodule'>LOGS</button>
     <button onclick="window.open('guide.php');" class='users'>GUIDE</button>
     <button onclick="location.href='logout.php';" class='logout'>LOGOUT</button>
 </div>

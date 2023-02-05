@@ -5,7 +5,7 @@
     position: sticky;
     top: 0;
     column-gap: 20px;
-    height: 7vh;
+    height: fit-content;
     box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
     background-color: white;
     z-index: 9;

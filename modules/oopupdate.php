@@ -3,8 +3,7 @@
 include "config.php";
 include "header.php";
 
-if(isset($_GET["id"]))
-{
+if (isset($_GET["id"])) {
     $id = $_GET["id"];
     $sql = "select * from `modules`.`oop_2` where `Row Id` = $id";
     $result = $conn->query($sql);
@@ -130,22 +129,20 @@ if(isset($_GET["id"]))
         $inputs = $conn->query($getinputs);
         while ($row = $inputs->fetch_assoc()) {
             if ($row["Type"] == 'Locked') {
-                    echo "<div class='input-group'>";
-                    echo "<label>" . $row["Column Name"] . "</label>";
-                    echo "<input type='text' style='pointer-events:none' value='" . $getOut[$row["name"]] . "' name='" . $row["name"] . "'>";
-                    echo "</div>";
+                echo "<div class='input-group'>";
+                echo "<label>" . $row["Column Name"] . "</label>";
+                echo "<input type='text' style='pointer-events:none' value='" . $getOut[$row["name"]] . "' name='" . $row["name"] . "'>";
+                echo "</div>";
             } else if ($row["Type"] == "Select") {
                 if ($row["Column Name"] == 'Reviewed' || $row["Column Name"] == 'Completed') {
                     echo "<div class='input-group'>";
                     echo "<label>" . $row["Column Name"] . "</label>";
-                    echo "<select name='" . $row["name"] . "'><option value='0'";
-                    if($getOut[$row["name"]]==0)
-                    {
+                    echo "<select name='" . $row["name"] . "' id='" . $row["name"] . "'><option value='0'";
+                    if ($getOut[$row["name"]] == 0) {
                         echo 'selected';
                     }
                     echo ">No</option><option value='1'";
-                    if($getOut[$row["name"]]==1)
-                    {
+                    if ($getOut[$row["name"]] == 1) {
                         echo 'selected';
                     }
                     echo ">Yes</option> </select>";
@@ -155,43 +152,38 @@ if(isset($_GET["id"]))
                     echo "<label>" . $row["Column Name"] . "</label>";
                     echo "<select name='" . $row["name"] . "' onchange='showoop(value)'>
                         <option value='no'";
-                    if($getOut[$row["name"]]=='no')
-                    {
+                    if ($getOut[$row["name"]] == 'no') {
                         echo 'selected';
                     }
                     echo ">No</option><option value='yes'";
-                    if($getOut[$row["name"]]=='yes')
-                    {
+                    if ($getOut[$row["name"]] == 'yes') {
                         echo 'selected';
                     }
                     echo ">Yes</option></select>";
                     echo "</div>";
                     echo "<div class='fieldset'>";
                 } else {
-                    if($row["Column Name"]=="Patient Decision/Behavior")
-                    {
+                    if ($row["Column Name"] == "Patient Decision/Behavior") {
                         echo "</div>";
                     }
                     echo "<div class='input-group'>";
                     echo "<label>" . $row["Column Name"] . "</label>";
                     echo "<select name='" . $row["name"] . "'>";
-                    $getselect = "select `Option` from `slr`.`multiplechoice` where `Name` = '" .$row["Column Name"] ."';";
+                    $getselect = "select `Option` from `slr`.`multiplechoice` where `Name` = '" . $row["Column Name"] . "';";
                     $selects = $conn->query($getselect);
-                    while($r = $selects->fetch_assoc())
-                    {
-                        echo "<option value='".$r["Option"]."'";
-                        if($getOut[$row["name"]]==$r["Option"])
-                        {
+                    while ($r = $selects->fetch_assoc()) {
+                        echo "<option value='" . $r["Option"] . "'";
+                        if ($getOut[$row["name"]] == $r["Option"]) {
                             echo 'selected';
                         }
-                        echo ">".$r["Option"]."</option>";
+                        echo ">" . $r["Option"] . "</option>";
                     }
                     echo "</select></div>";
                 }
             } else if ($row["Type"] == "Multiple choice") {
                 echo "<div class='input-group relative'>";
                 echo "<label>" . $row["Column Name"] . "</label>";
-                echo "<textarea name='" . $row["name"] . "' onclick='showdropdown(this)'>".$getOut[$row["name"]]."</textarea>";
+                echo "<textarea name='" . $row["name"] . "' onclick='showdropdown(this)'>" . $getOut[$row["name"]] . "</textarea>";
                 echo "<div class='dropdown'>";
                 $getoptions = "select `option` from `slr`.`multiplechoice` where `Name` = '" . $row["Column Name"] . "';";
                 $options = $conn->query($getoptions);
@@ -201,10 +193,10 @@ if(isset($_GET["id"]))
                 echo "</div>";
                 echo "</div>";
             } else if ($row["Type"] == "Free text") {
-                    echo "<div class='input-group'>";
-                    echo "<label>" . $row["Column Name"] . "</label>";
-                    echo "<textarea name='" . $row["name"] . "' >".$getOut[$row["name"]]."</textarea>";
-                    echo "</div>";
+                echo "<div class='input-group'>";
+                echo "<label>" . $row["Column Name"] . "</label>";
+                echo "<textarea name='" . $row["name"] . "' >" . $getOut[$row["name"]] . "</textarea>";
+                echo "</div>";
             }
         }
         ?>
@@ -213,6 +205,7 @@ if(isset($_GET["id"]))
     <script>
         let fieldset = document.querySelector(".fieldset");
         $(fieldset).hide();
+
         function showoop(value) {
             if (value == 'yes') {
                 $(fieldset).show();
@@ -246,5 +239,19 @@ if(isset($_GET["id"]))
                 $(".dropdown").hide();
             }
         });
+    </script>
+    <?php $role = $_SESSION["role"]; ?>
+    <?php echo "<script>let role = '$role';" ?>;
+    </script>
+    <script>
+        if(role=='user')
+        {
+            $("#Reviewed").css("pointer-events","none");
+        }
+        if ($("#Completed").val() == 1 && role=='user') {
+            $("textarea").css("pointer-events", "none");
+            $("input").css("pointer-events", "none");
+            $("select").css("pointer-events", "none");
+        }
     </script>
 </div>

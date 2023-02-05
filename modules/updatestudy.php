@@ -2,7 +2,6 @@
 
 include "config.php";
 include "header.php";
-
 if (isset($_GET["id"])) {
     $id = $_GET["id"];
     $sql = "select * from `modules`.`study_2` where `Row Id` = $id";
@@ -16,14 +15,27 @@ if (isset($_POST["PMID"])) {
     foreach ($_POST as $name => $value) {
         $name = str_replace("_", " ", $name);
         $value = addslashes($value);
-        if ($name == 'Completed') {
+        if ($name == 'Notes') {
             $sql = $sql . "`$name`=" . "'$value' where `Row Id` = $id";
+            $completed = $value;
         } else {
             $sql = $sql . "`$name`=" . "'$value',";
         }
+        if ($name == 'Reviewed') $reviewed = $value;
     }
     $result = $conn->query($sql);
     if ($result == 1) {
+        if ($_SESSION["role"] == 'reviewer' && $reviewed = 1) {
+            $date = date('Y-m-d');
+            $time = date('h:m:s');
+            $log = "INSERT INTO `slr`.`logs`(`username`, `date`,`time`) VALUES ('" . $_SESSION["name"] . "','$date','$time')";
+            $conn->query($log);
+        } else if ($_SESSION["role"] == 'user' && $completed = 1) {
+            $date = date('Y-m-d');
+            $time = date('h:m:s');
+            $log = "INSERT INTO `slr`.`logs`(`username`, `date`,`time`) VALUES ('" . $_SESSION["name"] . "','$date','$time')";
+            $conn->query($log);
+        }
         echo "<script>alert('OOP Data Added'); location.href='updatestudy.php?id=" . $id . "';</script>";
     } else {
         echo "<script>alert('Failed to add OOP Data'); location.href='updatestudy.php?id=" . $id . "'</script>";
@@ -81,9 +93,11 @@ if (isset($_POST["PMID"])) {
         border: none;
         border-bottom: 1px solid grey;
     }
+
     select:focus {
         outline: none;
     }
+
     textarea {
         height: fit-content;
         width: fit-content;
@@ -134,43 +148,38 @@ if (isset($_POST["PMID"])) {
 </div>
 <div class="form">
     <form action="updatestudy.php" method="post">
-    <?php
+        <?php
         $getinputs = "select * from `slr`.`study`";
         $inputs = $conn->query($getinputs);
         while ($row = $inputs->fetch_assoc()) {
             if ($row["Type"] == 'Locked') {
-                    echo "<div class='input-group'>";
-                    echo "<label>" . $row["Column Name"] . "</label>";
-                    echo "<input type='text' style='pointer-events:none' value='" . $output[$row["name"]] . "' name='" . $row["name"] . "'>";
-                    echo "</div>";
+                echo "<div class='input-group'>";
+                echo "<label>" . $row["Column Name"] . "</label>";
+                echo "<input type='text' style='pointer-events:none' value='" . $output[$row["name"]] . "' name='" . $row["name"] . "'>";
+                echo "</div>";
             } else if ($row["Type"] == "Select") {
                 if ($row["Column Name"] == 'Reviewed' || $row["Column Name"] == 'Completed') {
                     echo "<div class='input-group'>";
                     echo "<label>" . $row["Column Name"] . "</label>";
-                    echo "<select name='" . $row["name"] . "'><option value='0'";
-                    if($output[$row["name"]]==0)
-                    {
+                    echo "<select name='" . $row["name"] . "' id='" . $row["name"] . "'><option value='0'";
+                    if ($output[$row["name"]] == 0) {
                         echo 'selected';
                     }
                     echo ">No</option><option value='1'";
-                    if($output[$row["name"]]==1)
-                    {
+                    if ($output[$row["name"]] == 1) {
                         echo 'selected';
                     }
                     echo ">Yes</option> </select>";
                     echo "</div>";
-                } 
-                else {
+                } else {
                     echo "<div class='input-group'>";
                     echo "<label>" . $row["Column Name"] . "</label>";
                     echo "<select name='" . $row["name"] . "'><option value='yes'";
-                    if($output[$row["name"]]=='yes')
-                    {
+                    if ($output[$row["name"]] == 'yes') {
                         echo 'selected';
                     }
                     echo ">Yes</option><option value='no'";
-                    if($output[$row["name"]]=='no')
-                    {
+                    if ($output[$row["name"]] == 'no') {
                         echo 'selected';
                     }
                     echo ">No</option>
@@ -181,9 +190,9 @@ if (isset($_POST["PMID"])) {
             } else if ($row["Type"] == "Multiple choice") {
                 echo "<div class='input-group relative'>";
                 echo "<label>" . $row["Column Name"] . "</label>";
-                echo "<textarea name=\"" . $row["name"] . "\" onclick='showdropdown(this)'>".$output[$row["name"]]."</textarea>";
+                echo "<textarea name=\"" . $row["name"] . "\" onclick='showdropdown(this)'>" . $output[$row["name"]] . "</textarea>";
                 echo "<div class='dropdown'>";
-                $row["Column Name"] = str_replace("'","''",$row["Column Name"]);
+                $row["Column Name"] = str_replace("'", "''", $row["Column Name"]);
                 $getoptions = "select `option` from `slr`.`multiplechoice` where `Name` = '" . $row["Column Name"] . "';";
                 $options = $conn->query($getoptions);
                 while ($o = $options->fetch_assoc()) {
@@ -196,12 +205,12 @@ if (isset($_POST["PMID"])) {
                     echo "</div>";
                     echo "<div class='input-group'>";
                     echo "<label>" . $row["Column Name"] . "</label>";
-                    echo "<textarea name=\"" . $row["name"] . "\" >".$output[$row["name"]]."</textarea>";
+                    echo "<textarea name=\"" . $row["name"] . "\" >" . $output[$row["name"]] . "</textarea>";
                     echo "</div>";
                 } else {
                     echo "<div class='input-group'>";
                     echo "<label>" . $row["Column Name"] . "</label>";
-                    echo "<textarea name=\"" . $row["name"] . "\" >".$output[$row["name"]]."</textarea>";
+                    echo "<textarea name=\"" . $row["name"] . "\" >" . $output[$row["name"]] . "</textarea>";
                     echo "</div>";
                 }
             }
@@ -237,39 +246,18 @@ if (isset($_POST["PMID"])) {
             $(".dropdown").hide();
         }
     });
-    let inputs = document.querySelectorAll("input");
-    let selects = document.querySelectorAll("select");
-
-    function lockall(value) {
-        if (value == "Yes") {
-            for (let i = 7; i < inputs.length; i++) {
-                inputs[i].style.pointerEvents = 'all';
-            }
-            for (let i = 1; i < selects.length; i++) {
-                selects[i].style.pointerEvents = 'all';
-            }
-        } else {
-            for (let i = 7; i < (inputs.length) - 1; i++) {
-                inputs[i].style.pointerEvents = 'none';
-            }
-            for (let i = 1; i < selects.length; i++) {
-                selects[i].style.pointerEvents = 'none';
-            }
+    </script>
+    <?php $role = $_SESSION["role"]; ?>
+    <?php echo "<script>let role = '$role';" ?>;
+    </script>
+    <script>
+        if(role=='user')
+        {
+            $("#Reviewed").css("pointer-events","none");
         }
-    }
-    <?php
-    if (isset($_GET["id"]))
-    {
-        if ($_SESSION["role"] == "user") {
-            if ($output['Completed'] == 1) {
-                echo 'for (let i = 0; i < inputs.length; i++) {
-                    inputs[i].style.pointerEvents = "none";
-                }
-                for (let i = 0; i < selects.length; i++) {
-                    selects[i].style.pointerEvents = "none";
-                }';
-            }
+        if ($("#Completed").val() == 1 && role=='user') {
+            $("textarea").css("pointer-events", "none");
+            $("input").css("pointer-events", "none");
+            $("select").css("pointer-events", "none");
         }
-    }
-?>
-</script>
+    </script>

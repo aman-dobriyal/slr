@@ -9,7 +9,7 @@ foreach($_POST as $name=>$value)
        $id = $value;
        continue;
     }
-    else if($name == 'Completed')
+    else if($name == 'Notes')
     {
         $sql = $sql . "`$name` = " . "'$value' where `Row Id` = $id;";
     }

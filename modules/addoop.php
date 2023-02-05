@@ -14,7 +14,7 @@ if (isset($_POST["PMID"])) {
     foreach ($_POST as $name => $value)
     {
         $name = str_replace("_"," ",$name);
-        if($name=='Completed')
+        if($name=='Notes')
         {
             $addoop = $addoop . "`$name`) values (";
         }
@@ -25,7 +25,7 @@ if (isset($_POST["PMID"])) {
     }
     foreach ($_POST as $name => $value) {
         $value = addslashes($value);
-        if ($name == 'Completed') {
+        if ($name == 'Notes') {
             $addoop = $addoop . "'$value')";
         } else {
             $addoop = $addoop . "'$value',";
@@ -202,7 +202,14 @@ if (isset($_POST["PMID"])) {
                     $selects = $conn->query($getselect);
                     while($row = $selects->fetch_assoc())
                     {
-                        echo "<option value='".$row["Option"]."'>".$row["Option"]."</option>";
+                        if($row["Option"]=="N/A")
+                        {
+                            echo "<option value='".$row["Option"]."' selected>".$row["Option"]."</option>";
+                        }
+                        else
+                        {
+                            echo "<option value='".$row["Option"]."'>".$row["Option"]."</option>";
+                        }
                     }
                     echo "</select></div>";
                 }
