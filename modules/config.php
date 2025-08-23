@@ -1,6 +1,6 @@
 <?php
 
-$conn = new mysqli("3.111.229.99","pharmascroll","kO4po%Z2u6#r");
+$conn = new mysqli("<DB_HOST>","<DB_USER>","<DB_PASSWORD>");
 
 
 ?>
